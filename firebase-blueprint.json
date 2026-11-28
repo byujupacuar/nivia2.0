@@ -1,0 +1,434 @@
+{
+  "entities": {
+    "Account": {
+      "title": "Account",
+      "description": "Cuenta financiera personal del usuario (efectivo, banco, tarjeta, ahorros u otra).",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "accountType": {
+          "type": "string",
+          "enum": ["CASH", "BANK", "CARD", "SAVINGS", "OTHER"]
+        },
+        "initialBalance": {
+          "type": "number"
+        },
+        "colorHex": {
+          "type": "number"
+        },
+        "iconKey": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "defaultAccount": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "name",
+        "accountType",
+        "initialBalance",
+        "colorHex",
+        "iconKey",
+        "defaultAccount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Categoría personalizada de ingreso o gasto con presupuesto mensual opcional.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "colorHex": {
+          "type": "number"
+        },
+        "iconKey": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "type": {
+          "type": "string",
+          "enum": ["EXPENSE", "INCOME"]
+        },
+        "monthlyBudget": {
+          "type": "number"
+        },
+        "defaultCategory": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "name",
+        "colorHex",
+        "iconKey",
+        "type",
+        "monthlyBudget",
+        "defaultCategory",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Transaction": {
+      "title": "Transaction",
+      "description": "Movimiento financiero (gasto, ingreso o transferencia entre cuentas).",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 150
+        },
+        "amount": {
+          "type": "number"
+        },
+        "type": {
+          "type": "string",
+          "enum": ["EXPENSE", "INCOME", "TRANSFER"]
+        },
+        "categoryId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "accountId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "destinationAccountId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "timestamp": {
+          "type": "number"
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "title",
+        "amount",
+        "type",
+        "categoryId",
+        "accountId",
+        "destinationAccountId",
+        "timestamp",
+        "notes",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Loan": {
+      "title": "Loan",
+      "description": "Préstamo otorgado o recibido vinculado opcionalmente a cuentas y categorías.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "personName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "direction": {
+          "type": "string",
+          "enum": ["GRANTED", "RECEIVED"]
+        },
+        "principalAmount": {
+          "type": "number"
+        },
+        "paidAmount": {
+          "type": "number"
+        },
+        "loanDate": {
+          "type": "number"
+        },
+        "dueDate": {
+          "type": "number"
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "settled": {
+          "type": "boolean"
+        },
+        "accountId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "incomeCategoryId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "expenseCategoryId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "transactionId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "personName",
+        "direction",
+        "principalAmount",
+        "paidAmount",
+        "loanDate",
+        "dueDate",
+        "notes",
+        "settled",
+        "accountId",
+        "incomeCategoryId",
+        "expenseCategoryId",
+        "transactionId",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "LoanPayment": {
+      "title": "LoanPayment",
+      "description": "Abono o cobro parcial/total registrado sobre un préstamo existente.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "loanId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "amount": {
+          "type": "number"
+        },
+        "timestamp": {
+          "type": "number"
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "accountId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "categoryId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "transactionId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "loanId",
+        "amount",
+        "timestamp",
+        "note",
+        "accountId",
+        "categoryId",
+        "transactionId",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserSettings": {
+      "title": "UserSettings",
+      "description": "Preferencias personales sincronizadas del usuario (moneda, tema y URL auxiliar).",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "currencySymbol": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 16
+        },
+        "themeMode": {
+          "type": "string",
+          "enum": ["SYSTEM", "LIGHT", "DARK"]
+        },
+        "pcWebAppUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "currencySymbol",
+        "themeMode",
+        "pcWebAppUrl",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/accounts/{accountId}": {
+      "schema": { "$ref": "#/entities/Account" },
+      "description": "Cuentas financieras privadas del usuario autenticado."
+    },
+    "/users/{userId}/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/Category" },
+      "description": "Categorías de ingresos y gastos privadas del usuario autenticado."
+    },
+    "/users/{userId}/transactions/{transactionId}": {
+      "schema": { "$ref": "#/entities/Transaction" },
+      "description": "Movimientos financieros privados del usuario autenticado."
+    },
+    "/users/{userId}/loans/{loanId}": {
+      "schema": { "$ref": "#/entities/Loan" },
+      "description": "Préstamos privados del usuario autenticado."
+    },
+    "/users/{userId}/loanPayments/{paymentId}": {
+      "schema": { "$ref": "#/entities/LoanPayment" },
+      "description": "Abonos asociados a préstamos del usuario autenticado."
+    },
+    "/users/{userId}/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/UserSettings" },
+      "description": "Preferencias sincronizadas (moneda, tema) del usuario autenticado."
+    }
+  }
+}

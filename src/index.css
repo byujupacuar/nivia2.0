@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #F6F8FA;
+  --surface: #FFFFFF;
+  --surface-variant: #EEF2F6;
+  --on-surface: #0F172A;
+  --on-surface-variant: #64748B;
+  --outline: #E2E8F0;
+
+  --primary: #059669;
+  --on-primary: #FFFFFF;
+  --primary-container: #D1FAE5;
+  --on-primary-container: #064E3B;
+
+  --secondary: #334155;
+  --secondary-container: #E2E8F0;
+  --on-secondary-container: #0F172A;
+
+  --expense: #E11D48;
+  --expense-container: #FFE4E6;
+  --income: #059669;
+  --income-container: #D1FAE5;
+  --caution: #D97706;
+  --loan-granted: #0284C7;
+  --loan-received: #7C3AED;
+  --error: #DC2626;
+  --error-container: #FEE2E2;
+  --on-error-container: #7F1D1D;
+}
+
+.dark {
+  --bg: #0B1120;
+  --surface: #131C2E;
+  --surface-variant: #1E293B;
+  --on-surface: #F1F5F9;
+  --on-surface-variant: #94A3B8;
+  --outline: #283548;
+
+  --primary: #34D399;
+  --on-primary: #022C22;
+  --primary-container: #064E3B;
+  --on-primary-container: #A7F3D0;
+
+  --secondary: #CBD5E1;
+  --secondary-container: #1E293B;
+  --on-secondary-container: #F1F5F9;
+
+  --expense: #FB7185;
+  --expense-container: #4C0519;
+  --income: #34D399;
+  --income-container: #064E3B;
+  --caution: #FBBF24;
+  --loan-granted: #38BDF8;
+  --loan-received: #A78BFA;
+  --error: #F87171;
+  --error-container: #450A0A;
+  --on-error-container: #FECACA;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--bg);
+    color: var(--on-surface);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    margin: 0;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  }
+}
+
+.font-mono-num {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom subtle scrollbars for horizontal chips & carousels */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

@@ -291,7 +291,7 @@ export const HomeScreen: React.FC<{
           </div>
         </div>
 
-        <div className="flex gap-2 overflow-x-auto px-5 pb-1 no-scrollbar">
+        <div className="flex flex-wrap gap-2 px-5 pb-1">
           {Object.values(TransactionFilter).map((filter) => {
             const active = uiState.transactionFilter === filter;
             return (

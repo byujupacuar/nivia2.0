@@ -1,0 +1,15 @@
+{
+  "projects": {
+    "default": "gen-lang-client-0913078453"
+  },
+  "targets": {
+    "gen-lang-client-0913078453": {
+      "hosting": {
+        "nivia-c25ef": [
+          "nivia-c25ef"
+        ]
+      }
+    }
+  },
+  "etags": {}
+}

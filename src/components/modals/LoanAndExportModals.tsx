@@ -204,7 +204,7 @@ export const LoanEditorModal: React.FC<{
                 ? 'Cuenta donde entra el préstamo'
                 : 'Cuenta asociada'}
             </span>
-            <div className="flex gap-2 overflow-x-auto pb-1 no-scrollbar">
+            <div className="flex flex-wrap gap-2 pb-1">
               {accounts.map((acc) => {
                 const selected = acc.id === selectedAccountId;
                 return (
@@ -235,7 +235,7 @@ export const LoanEditorModal: React.FC<{
               <span className="mb-1.5 block text-xs font-semibold text-[var(--on-surface-variant)]">
                 Categoría de ingreso (al recibir)
               </span>
-              <div className="flex gap-2 overflow-x-auto pb-1 no-scrollbar">
+              <div className="flex flex-wrap gap-2 pb-1">
                 {incomeCategories.map((cat) => {
                   const selected = cat.id === selectedIncomeCategoryId;
                   return (
@@ -268,7 +268,7 @@ export const LoanEditorModal: React.FC<{
               <span className="mb-1.5 block text-xs font-semibold text-[var(--on-surface-variant)]">
                 Categoría de gasto (al otorgar)
               </span>
-              <div className="flex gap-2 overflow-x-auto pb-1 no-scrollbar">
+              <div className="flex flex-wrap gap-2 pb-1">
                 {expenseCategories.map((cat) => {
                   const selected = cat.id === selectedExpenseCategoryId;
                   return (
@@ -620,7 +620,7 @@ export const LoanPaymentModal: React.FC<{
             <span className="mb-1.5 block text-xs font-semibold text-[var(--on-surface-variant)]">
               {isReceivedLoan ? 'Sale de la cuenta (pago)' : 'Entra a la cuenta (cobro)'}
             </span>
-            <div className="flex gap-2 overflow-x-auto pb-1 no-scrollbar">
+            <div className="flex flex-wrap gap-2 pb-1">
               {accounts.map((acc) => {
                 const selected = acc.id === selectedAccountId;
                 return (
@@ -650,7 +650,7 @@ export const LoanPaymentModal: React.FC<{
             <span className="mb-1.5 block text-xs font-semibold text-[var(--on-surface-variant)]">
               {isReceivedLoan ? 'Categoría de gasto' : 'Categoría de ingreso'}
             </span>
-            <div className="flex gap-2 overflow-x-auto pb-1 no-scrollbar">
+            <div className="flex flex-wrap gap-2 pb-1">
               {matchingCategories.map((cat) => {
                 const selected = cat.id === selectedCategoryId;
                 return (

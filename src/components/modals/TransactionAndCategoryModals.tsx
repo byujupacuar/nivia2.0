@@ -245,7 +245,7 @@ export const TransactionEditorModal: React.FC<{
                 <Plus size={14} /> Nueva cuenta
               </button>
             </div>
-            <div className="flex gap-2 overflow-x-auto pb-1 no-scrollbar">
+            <div className="flex flex-wrap gap-2 pb-1">
               {accounts.map((acc) => {
                 const selected = acc.id === selectedAccountId;
                 return (
@@ -285,7 +285,7 @@ export const TransactionEditorModal: React.FC<{
               <span className="mb-1.5 block text-xs font-semibold text-[var(--on-surface-variant)]">
                 Cuenta destino
               </span>
-              <div className="flex gap-2 overflow-x-auto pb-1 no-scrollbar">
+              <div className="flex flex-wrap gap-2 pb-1">
                 {accounts.map((acc) => {
                   const selected = acc.id === selectedDestAccountId;
                   const disabled = acc.id === selectedAccountId;
@@ -344,7 +344,7 @@ export const TransactionEditorModal: React.FC<{
                   <Plus size={14} /> Nueva categoría
                 </button>
               </div>
-              <div className="flex gap-2 overflow-x-auto pb-1 no-scrollbar">
+              <div className="flex flex-wrap gap-2 pb-1">
                 {matchingCategories.map((cat) => {
                   const selected = cat.id === selectedCategoryId;
                   return (
